@@ -1,32 +1,40 @@
-# My Advent of AI Slop entry
+# The World's Smallest Toy Factory
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Day 6 entry for [Advent of AI Slop](https://advent-of-slop.quesma.com) — Goldberg's toy factory.
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+A six-stage Rube Goldberg machine on a single canvas, operated by three pets. Press **Open the factory**:
 
-## Publishing
+1. a striped ball rolls down a ramp into a row of toy dominoes,
+2. the last domino tips a seesaw that fires a rubber duck,
+3. the trampoline bounces it skyward while Philo (a large orange cat) provides lift with a hand fan,
+4. Jinx (a grey-brown tabby) pops the balloon with one paw swipe — the balloon was a package,
+5. Ivy (a very skinny brown-and-black dog), who was not invited, sprints in and pounces the package,
+6. confetti, three honks, and the factory is open.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+Then press **Run it again**. Two URLs for tinkerers: `#auto` starts the machine on load, and
+`#shot=<seconds>` draws one frozen frame of the run without animating (that is how `public/preview.png`
+was made).
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+## Sources
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+None. Everything on the page is drawn in code with canvas 2D — no pictures, libraries or frameworks were
+added — the honks, pops and boings are synthesized with WebAudio oscillators, and the type is whatever
+system font you already have.
 
-## More
+## How it was made
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+- **Agent:** Claude Code
+- **Model:** `qwen4-35b-a3b`, the model this session was configured with
+- **Tokens:** not measured; the session did not report a count
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+The machine is scripted rather than simulated: every position is a pure function of elapsed seconds, so it
+plays out identically every time and cannot jam. The pets were drawn to order — Jinx small and grey-striped,
+Philo large and orange and content, Ivy long-legged and brown-and-black — because the brief asked for cameos.
+
+## Commands
 
 ```sh
 pnpm install
 pnpm dev      # http://localhost:5173/
-pnpm build
+pnpm build    # typecheck and build to dist/
 ```

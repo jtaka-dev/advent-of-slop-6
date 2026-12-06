@@ -3,20 +3,94 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>The World's Smallest Toy Factory · Advent of AI Slop</title>
+    <meta
+      name="description"
+      content="A six-stage Rube Goldberg toy factory, operated by Jinx, Philo and Ivy. Day 6 of Advent of AI Slop."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="The World's Smallest Toy Factory" />
+    <meta
+      property="og:description"
+      content="A six-stage Rube Goldberg toy factory, operated by Jinx, Philo and Ivy. Day 6 of Advent of AI Slop."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
+    <style>
+      body {
+        margin: 0;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        background: #0f3b2d;
+        color: #f6ecd6;
+        font-family: system-ui, sans-serif;
+      }
+      #app {
+        max-width: 1000px;
+        padding: 3.2rem 1rem 1rem;
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 0.2rem;
+        color: #e2ab2f;
+        font-size: clamp(1.3rem, 4vw, 2.1rem);
+      }
+      .sub {
+        margin: 0 0 1rem;
+        opacity: 0.85;
+      }
+      .stage {
+        position: relative;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        background: #f6ecd6;
+        box-shadow: 0 8px 30px #0006;
+      }
+      #go {
+        position: absolute;
+        left: 50%;
+        top: 58%;
+        translate: -50% -50%;
+        border: 0;
+        border-radius: 999px;
+        padding: 0.8rem 1.7rem;
+        background: #b8232f;
+        color: #f6ecd6;
+        font: 700 1.15rem system-ui, sans-serif;
+        cursor: pointer;
+        box-shadow: 0 4px 0 #7c161f;
+      }
+      #go:hover {
+        background: #d02a37;
+      }
+      #go[hidden] {
+        display: none;
+      }
+      .foot {
+        opacity: 0.6;
+        font-size: 0.85rem;
+      }
+    </style>
   </head>
   <body>
     <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
     <advent-badge day="6" name="Goldberg’s toy factory"></advent-badge>
-    <main id="app"></main>
+    <main id="app">
+      <h1>The World's Smallest Toy Factory</h1>
+      <p class="sub">A Goldberg machine in six stages, operated by Jinx, Philo &amp; Ivy</p>
+      <div class="stage">
+        <canvas id="machine" width="960" height="540" aria-label="A Rube Goldberg machine that builds toys"></canvas>
+        <button id="go" type="button">Open the factory</button>
+      </div>
+      <p class="foot">Day 6 · Advent of AI Slop · no toys were harmed</p>
+    </main>
   </body>
 </html>
